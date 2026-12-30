@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CallBuddy</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <h1>CallBuddy</h1>
+      <p class="auth-sub">Google account se turant sign in karo.</p>
+      <button id="googleLoginBtn" class="btn primary full">Continue with Google</button>
+      <p id="authMsg" class="auth-msg"></p>
+    </div>
+  </section>
+
+  <section id="profileScreen" class="auth-screen hidden">
+    <div class="auth-card">
+      <h2>Apni Profile Setup Karo</h2>
+      <p class="auth-sub">Yeh video call screen par automatically dikhega.</p>
+      <form id="profileForm" class="profile-form">
+        <div class="field">
+          <label for="profileName">Name</label>
+          <input id="profileName" type="text" placeholder="Apna naam likho" maxlength="25" required />
+        </div>
+
+        <div class="field">
+          <label for="profileAge">Age</label>
+          <input id="profileAge" type="number" placeholder="Jaise: 20" min="18" max="99" required />
+        </div>
+
+        <div class="field">
+          <label>Gender</label>
+          <div class="gender-group">
+            <button type="button" class="gender-btn" data-gender="Male">Male</button>
+            <button type="button" class="gender-btn" data-gender="Female">Female</button>
+            <button type="button" class="gender-btn" data-gender="Other">Other</button>
+          </div>
+          <input id="profileGender" type="hidden" required />
+        </div>
+
+        <div class="field">
+          <label for="profileCountry">Country</label>
+          <select id="profileCountry" required>
+            <option value="India" selected>India</option>
+            <option value="United States">United States</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="Canada">Canada</option>
+            <option value="Australia">Australia</option>
+            <option value="Germany">Germany</option>
+            <option value="France">France</option>
+            <option value="United Arab Emirates">UAE</option>
+            <option value="Singapore">Singapore</option>
+            <option value="Japan">Japan</option>
+            <option value="Brazil">Brazil</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="profileCity">City (Optional)</label>
+          <input id="profileCity" type="text" placeholder="Jaise: Delhi, Mumbai" maxlength="25" />
+        </div>
+
+        <button type="submit" class="btn primary full">Save &amp; Continue</button>
+        <p id="profileMsg" class="auth-msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <main id="appScreen" class="app-screen hidden">
+    <header class="topbar">
+      <div class="brand">CallBuddy</div>
+      <div class="user-bar">
+        <span id="userSummary" class="user-email"></span>
+        <button id="editProfileBtn" class="btn small">Edit Profile</button>
+        <button id="logoutBtn" class="btn small">Logout</button>
+      </div>
+    </header>
+
+    <section class="stage">
+      <div class="video-grid">
+        <div class="video-box">
+          <video id="remoteVideo" autoplay playsinline></video>
+          <span id="remoteTag" class="tag">Partner</span>
+        </div>
+        <div class="video-box">
+          <video id="localVideo" autoplay playsinline muted></video>
+          <span id="localTag" class="tag">You</span>
+        </div>
+      </div>
+
+      <aside class="chat-panel">
+        <div id="messages" class="messages"></div>
+        <div id="reactionBar" class="reaction-bar">
+          <button type="button" class="react-btn" data-emoji="👍">👍</button>
+          <button type="button" class="react-btn" data-emoji="❤️">❤️</button>
+          <button type="button" class="react-btn" data-emoji="😂">😂</button>
+          <button type="button" class="react-btn" data-emoji="😮">😮</button>
+          <button type="button" class="react-btn" data-emoji="👏">👏</button>
+          <button type="button" class="react-btn" data-emoji="🔥">🔥</button>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" placeholder="Message likho..." autocomplete="off" />
+          <button type="submit" class="btn small primary">Send</button>
+        </form>
+      </aside>
+    </section>
+
+    <footer class="actions">
+      <button id="startBtn" class="btn primary">Start</button>
+      <button id="nextBtn" class="btn" disabled>Next</button>
+      <button id="muteBtn" class="btn" disabled>Mic On</button>
+      <button id="camBtn" class="btn" disabled>Cam On</button>
+      <button id="flipCamBtn" class="btn" disabled>Flip Cam</button>
+      <button id="stopBtn" class="btn danger" disabled>Stop Call</button>
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
